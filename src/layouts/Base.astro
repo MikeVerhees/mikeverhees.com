@@ -67,8 +67,15 @@ const paletteItems = await getPaletteItems();
 	<body>
 		<a href="#skip" class="visually-hidden skip-link">Skip to main content</a>
 
-		<div class="wrap">
-			<header class="site-header">
+		<div class="term">
+			<div class="term-bar mono" aria-hidden="true">
+				<span class="term-dots"><i></i><i></i><i></i></span>
+				<span class="term-title">mike@mikeverhees.com: ~ — bash — 80×24</span>
+				<span class="term-spacer"></span>
+			</div>
+
+			<div class="wrap">
+				<header class="site-header">
 				<a href="/" class="home-link" aria-current={currentPath === "/" ? "page" : undefined}>{site.handle}</a>
 				<nav aria-label="Main">
 					<ul class="site-nav">
@@ -91,10 +98,13 @@ const paletteItems = await getPaletteItems();
 				<slot />
 			</main>
 
-			<footer class="site-footer">
-				<span class="mono">© {new Date().getFullYear()} {site.author.name}</span>
-				<ContactLinks size={20} />
-			</footer>
+				<footer class="site-footer">
+					<span class="mono">
+						© {new Date().getFullYear()} {site.author.name} · last login: {new Date().toDateString()} on ttys000
+					</span>
+					<ContactLinks size={20} />
+				</footer>
+			</div>
 		</div>
 	</body>
 </html>

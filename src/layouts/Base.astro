@@ -16,6 +16,7 @@ const pageTitle = title ? `${title} | ${site.title}` : site.title;
 const currentPath = Astro.url.pathname;
 const canonical = new URL(currentPath, Astro.site);
 const paletteItems = await getPaletteItems();
+const clock = new Date().toTimeString().slice(0, 5);
 ---
 
 <!doctype html>
@@ -63,19 +64,32 @@ const paletteItems = await getPaletteItems();
 
 			update();
 		</script>
+		{/* Live clock in the status bar. */}
+		<script is:inline>
+			function tickClock() {
+				var el = document.getElementById("sb-clock");
+				if (!el) return;
+				var d = new Date();
+				el.textContent =
+					String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+			}
+			tickClock();
+			setInterval(tickClock, 10000);
+		</script>
 	</head>
 	<body>
 		<a href="#skip" class="visually-hidden skip-link">Skip to main content</a>
 
-		<div class="wrap">
-			<header class="site-header">
-				<a href="/" class="home-link" aria-current={currentPath === "/" ? "page" : undefined}>{site.handle}</a>
+		<header class="statusbar mono">
+			<div class="sb-inner">
+				<a href="/" class="sb-module sb-home" aria-current={currentPath === "/" ? "page" : undefined}>{site.handle}</a>
+				<span class="sb-sep" aria-hidden="true">│</span>
 				<nav aria-label="Main">
 					<ul class="site-nav">
 						{
 							site.nav.map((entry) => (
 								<li>
-									<a href={entry.url} aria-current={currentPath.startsWith(entry.url) ? "page" : undefined}>
+									<a href={entry.url} class="sb-module" aria-current={currentPath.startsWith(entry.url) ? "page" : undefined}>
 										{entry.title}
 									</a>
 								</li>
@@ -83,16 +97,20 @@ const paletteItems = await getPaletteItems();
 						}
 					</ul>
 				</nav>
+				<span class="sb-spacer"></span>
+				<span class="sb-module sb-clock" id="sb-clock">{clock}</span>
 				<CommandPalette client:idle items={paletteItems} email={site.author.email} />
 				<ThemeToggle client:load />
-			</header>
+			</div>
+		</header>
 
+		<div class="wrap">
 			<main id="skip">
 				<slot />
 			</main>
 
 			<footer class="site-footer">
-				<span class="mono">© {new Date().getFullYear()} {site.author.name}</span>
+				<span class="mono">© {new Date().getFullYear()} {site.author.name} · last login: {new Date().toDateString()} on ttys000</span>
 				<ContactLinks size={20} />
 			</footer>
 		</div>

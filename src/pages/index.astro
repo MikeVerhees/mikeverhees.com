@@ -10,12 +10,47 @@ const posts = await getPosts();
 
 <Base>
 	<div class="grid">
-		<section class="card hero span-3" aria-labelledby="hero-title">
-			<p class="card-label">$ whoami</p>
+		<section class="hero span-3" aria-labelledby="hero-title">
+			<p class="prompt mono">
+				<span class="p-user">mike</span>@<span class="p-host">verhees</span>:<span class="p-path">~</span>$ whoami
+			</p>
 			<h1 id="hero-title">
-				Software developer building tools that are <span class="accent-text">easy, secure and private.</span>
+				Software developer building tools that are <span class="accent-text">easy, secure and private.</span><span
+					class="cursor"
+					aria-hidden="true"></span>
 			</h1>
-			<p>{site.author.name} · {site.location}.</p>
+			<div class="fetch">
+				<pre class="fetch-logo" aria-hidden="true">                   -`
+                  .o+`
+                 `ooo/
+                `+oooo:
+               `+oooooo:
+               -+oooooo+:
+             `/:-:++oooo+:
+            `/++++/+++++++:
+           `/++++++++++++++:
+          `/+++ooooooooooooo/`
+         ./ooosssso++osssssso+`
+        .oossssso-````/ossssss+`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   `/ossssso+/:-        -:/+osssso+-
+  `+sso+:-`                 `.-/+oso:
+ `++:.                           `-/+/
+ .`                                 `/</pre>
+				<ul class="fetch-info mono">
+					<li class="fetch-head">mike@verhees</li>
+					<li><span class="k">OS</span>: Astro 7 x86_64</li>
+					<li><span class="k">Host</span>: mikeverhees.com</li>
+					<li><span class="k">Kernel</span>: 6.12.0-riced</li>
+					<li><span class="k">Shell</span>: bash 5.3</li>
+					<li><span class="k">WM</span>: bspwm + polybar</li>
+					<li><span class="k">Terminal</span>: wezterm</li>
+					<li><span class="k">Location</span>: {site.location}</li>
+					<li><span class="k">Focus</span>: <span class="v-accent">easy · secure · private</span></li>
+				</ul>
+			</div>
 		</section>
 
 		<section class="card" aria-labelledby="stack-title">

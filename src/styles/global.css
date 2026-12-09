@@ -1,53 +1,49 @@
 /* ==========================================================================
    Tokens
-   Color tokens are light-dark() pairs, resolved from the used color-scheme:
-   the system preference by default, or the explicit data-theme pick on
-   <html> (see the rules below). The icon filter is not a color, so
-   light-dark() cannot be used for it; the same rules pick it instead.
-   No values are duplicated.
+   A Catppuccin-flavored palette: Latte for light, Mocha for dark, resolved
+   from the used color-scheme: the system preference by default, or the
+   explicit data-theme pick on <html> (see the rules below). The icon filter
+   is not a color, so light-dark() cannot be used for it; the same rules pick
+   it instead. No values are duplicated.
    ========================================================================== */
 :root {
 	--font-sans: -apple-system, system-ui, "Segoe UI", Inter, Roboto, sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
 	color-scheme: light dark;
-	--bg: light-dark(#f4f6fb, #050805);
-	--fg: light-dark(#0f172a, #c7d2c7);
-	--muted: light-dark(#4f5868, #7f8c7f);
-	--accent: light-dark(#ff8c00, #ffb000);
-	--accent-2: light-dark(#ff6347, #ff9500);
-	--card: light-dark(rgb(255 255 255 / 0.72), rgb(140 255 170 / 0.03));
-	--card-solid: light-dark(#ffffff, #0a0f0a);
-	--line: light-dark(rgb(15 23 42 / 0.1), rgb(160 255 180 / 0.12));
-	--glow: light-dark(rgb(255 200 0 / 0.55), rgb(255 176 0 / 0.14));
-	--shadow-light: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.04);
-	--shadow: light-dark(var(--shadow-light), none);
+	--bg: light-dark(#eff1f5, #1e1e2e);
+	--fg: light-dark(#4c4f69, #cdd6f4);
+	--muted: light-dark(#7c7f93, #9399b2);
+	--accent: light-dark(#1e66f5, #89b4fa);
+	--accent-2: light-dark(#8839ef, #cba6f7);
+	--card: light-dark(rgb(255 255 255 / 0.65), rgb(24 24 37 / 0.6));
+	--card-solid: light-dark(#ffffff, #181825);
+	--line: light-dark(rgb(76 79 105 / 0.14), rgb(205 214 244 / 0.12));
+	--glow: light-dark(rgb(136 57 239 / 0.16), rgb(203 166 247 / 0.16));
+	--glow-2: light-dark(rgb(30 102 245 / 0.1), rgb(137 180 250 / 0.1));
+	--shadow-light: 0 1px 2px rgb(76 79 105 / 0.06), 0 10px 30px rgb(76 79 105 / 0.08);
+	--shadow: light-dark(var(--shadow-light), 0 10px 40px rgb(0 0 0 / 0.35));
 	--icon-filter-light: brightness(0);
 	--icon-filter-dark: brightness(0) invert(0.88);
 	--icon-filter: var(--icon-filter-light);
-	--radius: 6px;
-	/* CRT dressing: scanline overlay and phosphor text glow, dark scheme only. */
-	--scanline: 0;
-	--phosphor: none;
+	--radius: 12px;
+	/* Prompt segment colors (powerline-style user@host:path). */
+	--p-user: light-dark(#179299, #a6e3a1);
+	--p-host: light-dark(#1e66f5, #89b4fa);
+	--p-path: light-dark(#df8e1d, #f9e2af);
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
 		--icon-filter: var(--icon-filter-dark);
-		--scanline: 1;
-		--phosphor: 0 0 10px rgb(150 255 170 / 0.1);
 	}
 }
 :root[data-theme="light"] {
 	color-scheme: light;
 	--icon-filter: var(--icon-filter-light);
-	--scanline: 0;
-	--phosphor: none;
 }
 :root[data-theme="dark"] {
 	color-scheme: dark;
 	--icon-filter: var(--icon-filter-dark);
-	--scanline: 1;
-	--phosphor: 0 0 10px rgb(150 255 170 / 0.1);
 }
 
 /* ==========================================================================
@@ -72,33 +68,24 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	font-family: var(--font-mono);
+	font-size: 0.95rem;
 	line-height: 1.6;
 	color: var(--fg);
-	text-shadow: var(--phosphor);
-	/* The orange glow, top-left. It rides along with the page at 50%
-	   through --glow-shift (set from the scroll offset in Base.astro). */
+	/* Soft wallpaper blobs: a mauve glow top-left that rides along with the
+	   page at 50% through --glow-shift (set from the scroll offset in
+	   Base.astro), and a static blue blob bottom-right. */
 	background:
 		radial-gradient(780px 520px at 8% -8%, var(--glow), transparent 70%) no-repeat,
+		radial-gradient(900px 700px at 110% 110%, var(--glow-2), transparent 70%) no-repeat,
 		var(--bg);
-	background-position: 0 var(--glow-shift, 0px);
-}
-
-/* CRT dressing: scanlines plus a soft vignette, dark scheme only. */
-body::after {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: 9999;
-	pointer-events: none;
-	opacity: var(--scanline);
-	background:
-		repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.4) 2px 3px),
-		radial-gradient(120% 90% at 50% 40%, transparent 62%, rgb(0 0 0 / 0.38) 100%);
+	background-position:
+		0 var(--glow-shift, 0px),
+		0 0;
 }
 
 ::selection {
 	background: var(--accent);
-	color: #0a0a0a;
+	color: var(--bg);
 }
 
 ::-webkit-scrollbar {
@@ -164,18 +151,18 @@ a:hover .icon {
 }
 
 /* ==========================================================================
-   Layout
+   Layout: the page lives in a WM-style window with a prompt title bar
    ========================================================================== */
-/* The page lives inside a terminal window: title bar with the classic
-   traffic-light dots, then the content. */
 .term {
 	width: calc(100% - 32px);
 	max-width: 1080px;
-	margin: 20px auto 32px;
+	margin: 28px auto 40px;
 	border: 1px solid var(--line);
-	border-radius: 10px;
-	background: var(--card-solid);
-	box-shadow: 0 30px 90px rgb(0 0 0 / 0.45);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--card-solid) 84%, transparent);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+	box-shadow: 0 30px 90px rgb(0 0 0 / 0.35);
 	overflow: hidden;
 }
 .term-bar {
@@ -184,27 +171,8 @@ a:hover .icon {
 	gap: 14px;
 	padding: 10px 14px;
 	border-bottom: 1px solid var(--line);
-	background: color-mix(in srgb, var(--fg) 5%, transparent);
+	background: color-mix(in srgb, var(--fg) 4%, transparent);
 	font-size: 0.8rem;
-	color: var(--muted);
-}
-.term-dots {
-	display: inline-flex;
-	gap: 7px;
-}
-.term-dots i {
-	width: 11px;
-	height: 11px;
-	border-radius: 50%;
-}
-.term-dots i:nth-child(1) {
-	background: #ff5f57;
-}
-.term-dots i:nth-child(2) {
-	background: #febc2e;
-}
-.term-dots i:nth-child(3) {
-	background: #28c840;
 }
 .term-title {
 	flex: 1;
@@ -212,12 +180,31 @@ a:hover .icon {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+	color: var(--muted);
 }
-.term-spacer {
-	width: 47px;
+.term-title .p-user {
+	color: var(--p-user);
+	font-weight: 700;
+}
+.term-title .p-host {
+	color: var(--p-host);
+	font-weight: 700;
+}
+.term-title .p-path {
+	color: var(--p-path);
+}
+.term-side,
+.term-btns {
+	width: 52px;
+	color: var(--muted);
+}
+.term-btns {
+	text-align: right;
+	letter-spacing: 6px;
 }
 @media (max-width: 760px) {
-	.term-spacer {
+	.term-side,
+	.term-btns {
 		display: none;
 	}
 	.term-title {
@@ -240,8 +227,11 @@ a:hover .icon {
 	margin-right: auto;
 	font-family: var(--font-mono);
 	font-weight: 700;
-	color: var(--accent);
+	color: var(--p-path);
 	text-decoration: none;
+}
+.site-header .home-link:hover {
+	color: var(--accent);
 }
 .site-nav {
 	display: flex;
@@ -266,7 +256,7 @@ a:hover .icon {
 	gap: 8px;
 	border: 1px solid var(--line);
 	background: var(--card);
-	border-radius: 6px;
+	border-radius: 8px;
 	padding: 6px 10px;
 	color: var(--fg);
 	font: inherit;
@@ -292,9 +282,10 @@ a:hover .icon {
 }
 
 /* ==========================================================================
-   Cards
+   Cards as little WM windows: title strip, window buttons, soft glow
    ========================================================================== */
 .card {
+	position: relative;
 	background: var(--card);
 	border: 1px solid var(--line);
 	border-radius: var(--radius);
@@ -303,16 +294,38 @@ a:hover .icon {
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
 	min-width: 0;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+.card:hover {
+	border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+	box-shadow:
+		var(--shadow),
+		0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.card::after {
+	content: "─ ▢ ✕";
+	position: absolute;
+	top: 8px;
+	right: 12px;
+	font-size: 0.68rem;
+	letter-spacing: 5px;
+	color: var(--muted);
+	opacity: 0.7;
+	pointer-events: none;
 }
 .card-label {
-	margin: 0 0 14px;
-	padding-bottom: 10px;
-	border-bottom: 1px dashed var(--line);
+	margin: -22px -22px 16px;
+	padding: 9px 84px 9px 22px;
+	border-bottom: 1px solid var(--line);
+	border-radius: var(--radius) var(--radius) 0 0;
+	background: color-mix(in srgb, var(--fg) 4%, transparent);
 	font-family: var(--font-mono);
-	font-size: 0.8rem;
+	font-size: 0.78rem;
 	font-weight: 500;
-	letter-spacing: 0.05em;
-	color: var(--muted);
+	letter-spacing: 0.06em;
+	color: var(--accent-2);
 }
 
 .grid {
@@ -345,9 +358,9 @@ a:hover .icon {
    ========================================================================== */
 .hero h1 {
 	margin: 4px 0 12px;
-	font-size: clamp(1.9rem, 4vw, 2.5rem);
-	line-height: 1.12;
-	letter-spacing: -0.02em;
+	font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+	line-height: 1.2;
+	letter-spacing: -0.01em;
 }
 .accent-text {
 	color: var(--accent);
@@ -359,6 +372,56 @@ a:hover .icon {
 .hero p {
 	margin: 0;
 	color: var(--muted);
+}
+
+/* Neofetch-style info block in the hero. */
+.fetch {
+	display: flex;
+	align-items: flex-start;
+	gap: 26px;
+	margin-top: 20px;
+}
+.fetch-logo {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 0.56rem;
+	font-weight: 700;
+	line-height: 1.2;
+	background: linear-gradient(180deg, var(--p-host), var(--accent-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	user-select: none;
+}
+.fetch-info {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+.fetch-info li {
+	white-space: nowrap;
+}
+.fetch-head {
+	font-weight: 700;
+	color: var(--fg);
+	border-bottom: 1px solid var(--line);
+	padding-bottom: 3px;
+	margin-bottom: 5px;
+}
+.fetch-info .k {
+	color: var(--accent-2);
+	font-weight: 700;
+}
+.fetch-info .v-accent {
+	color: var(--accent);
+}
+@media (max-width: 760px) {
+	.fetch {
+		flex-direction: column;
+		gap: 14px;
+	}
 }
 
 .muted {
@@ -436,6 +499,7 @@ a:hover .icon {
 }
 .pills a:hover {
 	color: var(--accent);
+	border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
 .icon-row {
@@ -449,9 +513,9 @@ a:hover .icon {
 }
 .prose h1 {
 	margin-top: 0;
-	font-size: clamp(1.7rem, 3.5vw, 2.2rem);
-	line-height: 1.15;
-	letter-spacing: -0.02em;
+	font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+	line-height: 1.2;
+	letter-spacing: -0.01em;
 }
 .prose img {
 	max-width: 100%;

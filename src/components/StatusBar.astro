@@ -1,0 +1,70 @@
+---
+import CommandPalette from "./CommandPalette.svelte";
+import ThemeToggle from "./ThemeToggle.svelte";
+import { getPaletteItems } from "../lib/palette-items";
+import { site } from "../site";
+
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const paletteItems = await getPaletteItems();
+
+const workspaces = [
+	{ icon: "⌂", title: "home", url: "/", match: (p: string) => p === "/" },
+	{ icon: "✎", title: "writing", url: "/blog/", match: (p: string) => p.startsWith("/blog") },
+	{ icon: "#", title: "tags", url: "/tags/", match: (p: string) => p.startsWith("/tags") },
+	{ icon: "☺", title: "about", url: "/about/", match: (p: string) => p.startsWith("/about") },
+];
+
+const windowTitle = currentPath === "/" ? "~/home" : `~${currentPath.replace(/\/$/, "")}`;
+---
+
+<header class="statusbar">
+	<nav class="statusbar-section" aria-label="Workspaces">
+		<ul class="workspaces">
+			{
+				workspaces.map((ws, i) => (
+					<li>
+						<a
+							href={ws.url}
+							aria-current={ws.match(currentPath) ? "page" : undefined}
+							aria-label={ws.title}
+							title={ws.title}
+						>
+							<span class="ws-icon" aria-hidden="true">{ws.icon}</span>
+							{i + 1}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+
+	<div class="statusbar-section center">
+		<span class="statusbar-title">
+			<span class="prompt" aria-hidden="true">❯</span>
+			<span class="path">{windowTitle}</span>
+		</span>
+	</div>
+
+	<div class="statusbar-section right">
+		<CommandPalette client:idle items={paletteItems} email={site.author.email} />
+		<span class="tray-sep" aria-hidden="true"></span>
+		<ThemeToggle client:load />
+		<span class="tray-sep" aria-hidden="true"></span>
+		<span class="tray-clock" id="statusbar-clock" aria-label="Current time"></span>
+	</div>
+</header>
+
+<script>
+	function updateClock() {
+		const el = document.getElementById("statusbar-clock");
+		if (!el) return;
+		const now = new Date();
+		el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+	}
+	updateClock();
+	setInterval(updateClock, 15000);
+</script>

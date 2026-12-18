@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Window from "../../components/Window.astro";
 import PostLinks from "../../components/PostLinks.astro";
 import { getPosts } from "../../lib/content";
 import { allTags, postsWithTag, slugify } from "../../lib/posts";
@@ -16,10 +17,11 @@ const { tag, posts } = Astro.props;
 ---
 
 <Base title={`Tagged #${tag}`}>
-	<section class="card prose">
-		<p class="card-label">~/tags/{slugify(tag)}</p>
-		<h1>Tagged #{tag}</h1>
-		<PostLinks posts={posts} />
-		<p class="mono" style="font-size:.85rem"><a href="/tags/">← all tags</a></p>
-	</section>
+	<Window title={`~/tags/${slugify(tag)}`} focused>
+		<article class="prose">
+			<h1>Tagged <span class="accent-text">#{tag}</span></h1>
+			<PostLinks posts={posts} />
+			<p class="mono" style="font-size:.82rem"><a href="/tags/">← all tags</a></p>
+		</article>
+	</Window>
 </Base>

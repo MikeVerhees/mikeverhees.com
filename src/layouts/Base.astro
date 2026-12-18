@@ -1,9 +1,7 @@
 ---
 import "../styles/global.css";
-import CommandPalette from "../components/CommandPalette.svelte";
-import ThemeToggle from "../components/ThemeToggle.svelte";
+import StatusBar from "../components/StatusBar.astro";
 import ContactLinks from "../components/ContactLinks.astro";
-import { getPaletteItems } from "../lib/palette-items";
 import { site } from "../site";
 
 interface Props {
@@ -15,7 +13,6 @@ const { title, description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.title}` : site.title;
 const currentPath = Astro.url.pathname;
 const canonical = new URL(currentPath, Astro.site);
-const paletteItems = await getPaletteItems();
 ---
 
 <!doctype html>
@@ -37,63 +34,20 @@ const paletteItems = await getPaletteItems();
 				if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
 			} catch {}
 		</script>
-		{/* Shift the background glow with the page at 50% (parallax). */}
-		<script>
-			import { glowShift } from "../scripts/parallax";
-
-			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-			let ticking = false;
-
-			function update() {
-				ticking = false;
-				if (reduceMotion.matches) return;
-				document.documentElement.style.setProperty("--glow-shift", glowShift(window.scrollY));
-			}
-
-			window.addEventListener(
-				"scroll",
-				() => {
-					if (!ticking) {
-						ticking = true;
-						requestAnimationFrame(update);
-					}
-				},
-				{ passive: true },
-			);
-
-			update();
-		</script>
 	</head>
 	<body>
 		<a href="#skip" class="visually-hidden skip-link">Skip to main content</a>
 
-		<div class="wrap">
-			<header class="site-header">
-				<a href="/" class="home-link" aria-current={currentPath === "/" ? "page" : undefined}>{site.handle}</a>
-				<nav aria-label="Main">
-					<ul class="site-nav">
-						{
-							site.nav.map((entry) => (
-								<li>
-									<a href={entry.url} aria-current={currentPath.startsWith(entry.url) ? "page" : undefined}>
-										{entry.title}
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</nav>
-				<CommandPalette client:idle items={paletteItems} email={site.author.email} />
-				<ThemeToggle client:load />
-			</header>
+		<StatusBar currentPath={currentPath} />
 
-			<main id="skip">
+		<div class="desktop">
+			<main id="skip" class="desktop-main">
 				<slot />
 			</main>
 
-			<footer class="site-footer">
+			<footer class="bottombar">
 				<span class="mono">© {new Date().getFullYear()} {site.author.name}</span>
-				<ContactLinks size={20} />
+				<ContactLinks size={16} />
 			</footer>
 		</div>
 	</body>

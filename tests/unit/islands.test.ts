@@ -21,7 +21,7 @@ describe("CommandPalette", () => {
 	});
 
 	it("hides its trigger until hydrated", () => {
-		expect(body).toMatch(/<button[^>]*class="chip search[^"]*"[^>]*hidden/);
+		expect(body).toMatch(/<button[^>]*class="tray-btn search[^"]*"[^>]*hidden/);
 	});
 
 	it("renders a closed dialog with a combobox", () => {

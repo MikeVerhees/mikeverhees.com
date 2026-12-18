@@ -14,7 +14,7 @@ export default defineConfig({
 	integrations: [svelte()],
 	markdown: {
 		shikiConfig: {
-			themes: { light: "github-light", dark: "github-dark" },
+			themes: { light: "catppuccin-latte", dark: "catppuccin-mocha" },
 			// Emit --shiki-light/--shiki-dark variables instead of inline colors,
 			// so global.css can switch them with light-dark() (see Tokens there).
 			defaultColor: false,

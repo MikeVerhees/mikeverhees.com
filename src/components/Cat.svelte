@@ -33,6 +33,7 @@
 	<span class="bubble mono" aria-hidden="true">{awake ? "♥ prrr" : "z Z z"}</span>
 </button>
 <p id="cat-status" class="status" aria-live="polite">
+	<span class="prompt" aria-hidden="true">❯</span>
 	{#if awake}purring{pets > 1 ? ` (petted ${pets}×)` : ""} 🐾{:else}napping · click to pet{/if}
 </p>
 
@@ -53,22 +54,30 @@
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;
-		color: var(--fg);
+		color: var(--peach);
 		text-align: left;
+		transition: color 0.2s;
+	}
+	.awake .art {
+		color: var(--yellow);
+		animation: wiggle 0.35s ease-in-out 2;
 	}
 	.bubble {
 		margin-bottom: 72px;
-		font-size: 0.85rem;
-		color: var(--accent);
+		font-size: 0.82rem;
+		color: var(--pink);
 		animation: float 3s ease-in-out infinite;
 	}
-	.awake .art {
-		animation: wiggle 0.35s ease-in-out 2;
-	}
 	.status {
-		margin: 8px 0 0;
-		font-size: 0.9rem;
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		margin: 10px 0 0;
+		font-size: 0.82rem;
 		color: var(--muted);
+	}
+	.status .prompt {
+		color: var(--green);
 	}
 	@keyframes float {
 		50% {

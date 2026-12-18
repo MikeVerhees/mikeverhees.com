@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Window from "../../components/Window.astro";
 import { getPosts } from "../../lib/content";
 import { isoDate, postUrl, readableDate, tagUrl } from "../../lib/posts";
 
@@ -18,38 +19,39 @@ const { Content } = await render(post);
 ---
 
 <Base title={post.data.title} description={post.data.description}>
-	<article class="card prose">
-		<p class="card-label">~/writing/{post.id}</p>
-		<h1>{post.data.title}</h1>
+	<Window title={`~/writing/${post.id}`} focused>
+		<article class="prose">
+			<h1>{post.data.title}</h1>
 
-		<ul class="post-meta">
-			<li><time datetime={isoDate(post.data.date)}>{readableDate(post.data.date)}</time></li>
+			<ul class="post-meta">
+				<li><time datetime={isoDate(post.data.date)}>{readableDate(post.data.date)}</time></li>
+				{
+					post.data.tags.map((tag) => (
+						<li>
+							<a href={tagUrl(tag)}>#{tag}</a>
+						</li>
+					))
+				}
+			</ul>
+
+			<Content />
+
 			{
-				post.data.tags.map((tag) => (
-					<li>
-						<a href={tagUrl(tag)}>#{tag}</a>
-					</li>
-				))
+				(older || newer) && (
+					<ul class="links-nextprev">
+						{older && (
+							<li>
+								Previous: <a href={postUrl(older)}>{older.data.title}</a>
+							</li>
+						)}
+						{newer && (
+							<li>
+								Next: <a href={postUrl(newer)}>{newer.data.title}</a>
+							</li>
+						)}
+					</ul>
+				)
 			}
-		</ul>
-
-		<Content />
-
-		{
-			(older || newer) && (
-				<ul class="links-nextprev">
-					{older && (
-						<li>
-							Previous: <a href={postUrl(older)}>{older.data.title}</a>
-						</li>
-					)}
-					{newer && (
-						<li>
-							Next: <a href={postUrl(newer)}>{newer.data.title}</a>
-						</li>
-					)}
-				</ul>
-			)
-		}
-	</article>
+		</article>
+	</Window>
 </Base>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Svelte island, hydrated with client:load in Base.astro.
+	// Svelte island, hydrated with client:load in StatusBar.astro.
 	// The server-rendered button stays hidden until hydration, so visitors
 	// without JavaScript simply get their system color scheme.
 	import { onMount } from "svelte";
@@ -38,7 +38,14 @@
 	});
 </script>
 
-<button type="button" class="chip theme-toggle" hidden={!ready} aria-pressed={theme === "dark"} onclick={toggle}>
+<button type="button" class="tray-btn theme-toggle" hidden={!ready} aria-pressed={theme === "dark"} onclick={toggle}>
 	<span class="visually-hidden">Dark theme</span>
-	<span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+	<span aria-hidden="true" class="theme-icon">{theme === "dark" ? "☀" : "☾"}</span>
 </button>
+
+<style>
+	.theme-icon {
+		font-size: 0.9rem;
+		line-height: 1;
+	}
+</style>

@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Svelte island (client:idle). A ⌘K / Ctrl+K command palette that searches
-	// posts and pages and runs a few actions. Built on <dialog> for focus
-	// trapping and Escape handling. All data is passed in at build time.
+	// posts and pages and runs a few actions. Styled as a rofi/dmenu launcher.
+	// Built on <dialog> for focus trapping and Escape handling. All data is
+	// passed in at build time.
 	import { onMount, tick } from "svelte";
 	import { EVENTS, emit } from "../scripts/events";
 	import { GROUP_LABELS, isPaletteShortcut, moveIndex, search, type PaletteItem } from "../scripts/palette";
@@ -109,9 +110,8 @@
 	});
 </script>
 
-<button type="button" class="chip search" hidden={!ready} onclick={show} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" aria-label="Search (⌘K)">
+<button type="button" class="tray-btn search" hidden={!ready} onclick={show} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" aria-label="Search (⌘K)">
 	<span aria-hidden="true">⌕</span>
-	<span class="label">search…</span>
 	<kbd aria-hidden="true">⌘K</kbd>
 </button>
 
@@ -124,7 +124,7 @@
 >
 	<div class="panel">
 		<div class="input-row mono">
-			<span aria-hidden="true">&gt;</span>
+			<span class="prompt" aria-hidden="true">❯</span>
 			<input
 				bind:this={input}
 				bind:value={query}
@@ -136,7 +136,7 @@
 				aria-activedescendant={results.length ? `palette-item-${active}` : undefined}
 				aria-autocomplete="list"
 				aria-label="Search posts, pages and actions"
-				placeholder="search posts, pages, actions…"
+				placeholder="run or search…"
 				autocomplete="off"
 				spellcheck="false"
 			/>
@@ -156,7 +156,7 @@
 							onclick={() => choose(item)}
 							onmousemove={() => (active = index)}
 						>
-							<span>{item.title}</span>
+							<span class="item-title">{item.title}</span>
 							{#if item.hint}<small class="mono">{item.hint}</small>{/if}
 						</div>
 					{/each}
@@ -175,42 +175,36 @@
 
 <style>
 	.search kbd {
-		margin-left: 8px;
-		border: 1px solid var(--line);
-		border-radius: 6px;
-		padding: 0 6px;
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--muted);
-	}
-	.search .label {
-		color: var(--muted);
+		font-size: 0.72rem;
 	}
 	@media (max-width: 760px) {
-		.search .label,
 		.search kbd {
 			display: none;
 		}
 	}
 
 	.palette {
-		width: min(620px, calc(100vw - 32px));
-		max-height: min(560px, calc(100vh - 160px));
-		margin: 12vh auto auto;
+		width: min(560px, calc(100vw - 32px));
+		max-height: min(480px, calc(100vh - 160px));
+		margin: 14vh auto auto;
 		padding: 0;
-		border: 1px solid var(--line);
-		border-radius: 16px;
-		background: var(--card-solid);
+		border: 1px solid var(--win-border-focused);
+		border-radius: var(--radius);
+		background: var(--win-bg);
+		backdrop-filter: blur(24px);
+		-webkit-backdrop-filter: blur(24px);
 		color: var(--fg);
-		box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+		box-shadow:
+			0 0 0 1px var(--win-border),
+			0 24px 80px rgb(0 0 0 / 0.5);
 		overflow: hidden;
 	}
 	.palette[open] {
 		display: flex;
 	}
 	.palette::backdrop {
-		background: rgb(5 8 15 / 0.45);
-		backdrop-filter: blur(4px);
+		background: rgb(17 17 27 / 0.5);
+		backdrop-filter: blur(6px);
 	}
 	.panel {
 		display: flex;
@@ -222,9 +216,12 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		padding: 14px 18px;
-		border-bottom: 1px solid var(--line);
-		color: var(--muted);
+		padding: 12px 16px;
+		border-bottom: 1px solid var(--win-border);
+	}
+	.input-row .prompt {
+		color: var(--green);
+		font-weight: 700;
 	}
 	.input-row input {
 		flex: 1;
@@ -233,46 +230,56 @@
 		background: none;
 		color: var(--fg);
 		font: inherit;
-		font-size: 1.05rem;
+		font-size: 0.95rem;
 		caret-color: var(--accent);
+	}
+	.input-row input::placeholder {
+		color: var(--subtext);
 	}
 	.list {
 		overflow-y: auto;
-		padding: 6px 10px 10px;
+		padding: 6px 8px 8px;
 	}
 	.group-label {
 		margin: 10px 8px 4px;
-		font-size: 0.75rem;
-		color: var(--muted);
+		font-size: 0.72rem;
+		color: var(--subtext);
+		text-transform: lowercase;
 	}
 	.item {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 12px;
-		padding: 9px 10px;
-		border-radius: 8px;
+		padding: 7px 10px;
+		border-radius: var(--radius-sm);
 		cursor: pointer;
+		font-size: 0.88rem;
 	}
 	.item small {
 		color: var(--muted);
 		white-space: nowrap;
+		font-size: 0.75rem;
 	}
 	.item.active {
-		background: color-mix(in srgb, var(--accent) 16%, transparent);
+		background: color-mix(in srgb, var(--accent) 20%, transparent);
+	}
+	.item.active .item-title {
+		color: var(--accent);
 	}
 	.empty {
 		margin: 16px 8px;
 		color: var(--muted);
+		font-size: 0.85rem;
 	}
 	.foot {
 		display: flex;
 		justify-content: space-between;
 		gap: 12px;
-		padding: 10px 18px;
-		border-top: 1px solid var(--line);
-		font-size: 0.78rem;
-		color: var(--muted);
+		padding: 8px 16px;
+		border-top: 1px solid var(--win-border);
+		font-size: 0.72rem;
+		color: var(--subtext);
 	}
 	@media (max-width: 760px) {
 		.keys {

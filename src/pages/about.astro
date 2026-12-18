@@ -1,11 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
+import Window from "../components/Window.astro";
 import { Content as About } from "../partials/about.md";
 ---
 
 <Base title="About">
-	<article class="card prose">
-		<p class="card-label">~/about</p>
-		<About />
-	</article>
+	<Window title="~/about" focused class="prose-window">
+		<article class="prose">
+			<About />
+		</article>
+	</Window>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Window from "../components/Window.astro";
 import Cat from "../components/Cat.svelte";
 import PostLinks from "../components/PostLinks.astro";
 import { getPosts } from "../lib/content";
@@ -10,40 +11,43 @@ const posts = await getPosts();
 
 <Base>
 	<div class="grid">
-		<section class="card hero span-3" aria-labelledby="hero-title">
-			<p class="card-label">$ whoami</p>
+		<Window title="~/whoami" focused class="hero span-3" labelledby="hero-title">
+			<p class="terminal-line">
+				<span class="prompt" aria-hidden="true">❯</span>
+				<span class="cmd">whoami</span>
+				<span class="cursor" aria-hidden="true"></span>
+			</p>
 			<h1 id="hero-title">
 				Software developer building tools that are <span class="accent-text">easy, secure and private.</span>
 			</h1>
-			<p>{site.author.name} · {site.location}.</p>
-		</section>
+			<p>{site.author.name} · {site.location}</p>
+		</Window>
 
-		<section class="card" aria-labelledby="stack-title">
-			<h2 class="card-label" id="stack-title">~/stack</h2>
+		<Window title="~/stack" labelledby="stack-title">
+			<h2 class="visually-hidden" id="stack-title">~/stack</h2>
 			<ul class="pills">{site.stack.map((item) => <li>{item}</li>)}</ul>
-		</section>
+		</Window>
 
-		<section class="card span-2" aria-labelledby="work-title">
-			<h2 class="card-label" id="work-title">~/work</h2>
+		<Window title="~/work" class="span-2" labelledby="work-title">
+			<h2 class="visually-hidden" id="work-title">~/work</h2>
 			<p class="muted" style="margin:0">
 				I work at <a href="https://www.e-quest.nl/">e-Quest</a> on customer-facing software, internal tooling and automation. Before that
 				I built critical communication software at <a href="https://www.orcagroup.com/">OrcaGroup</a> and software to combat
 				social isolation at <a href="https://www.wemaron.nl/">WeMaron</a>. <a href="/about/">More about me →</a>
 			</p>
-		</section>
+		</Window>
 
-		<section class="card span-2" aria-labelledby="writing-title">
-			<h2 class="card-label" id="writing-title">~/writing</h2>
+		<Window title="~/writing" class="span-2" labelledby="writing-title">
+			<h2 class="visually-hidden" id="writing-title">~/writing</h2>
 			<PostLinks posts={posts.slice(0, 5)} />
-			<p class="mono" style="margin:12px 0 0;font-size:.85rem">
+			<p class="mono" style="margin:12px 0 0;font-size:.82rem">
 				{posts.length > 5 && <><a href="/blog/">all {posts.length} posts →</a> · </>}
 				<a href="/feed/feed.xml">subscribe via feed</a>
 			</p>
-		</section>
+		</Window>
 
-		<section class="card span-4" id="cat" aria-label="Cat">
-			<h2 class="card-label">~/cat</h2>
+		<Window title="~/cat" class="span-4" id="cat" label="Cat">
 			<Cat client:load />
-		</section>
+		</Window>
 	</div>
 </Base>

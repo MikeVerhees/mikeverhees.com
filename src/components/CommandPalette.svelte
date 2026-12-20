@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Svelte island (client:idle). A ⌘K / Ctrl+K command palette that searches
+	// Svelte island (client:load). A ⌘K / Ctrl+K command palette that searches
 	// posts and pages and runs a few actions. Styled as a rofi/dmenu launcher.
 	// Built on <dialog> for focus trapping and Escape handling. All data is
 	// passed in at build time.
@@ -13,7 +13,7 @@
 	}
 	let { items, email }: Props = $props();
 
-	let ready = $state(false);
+	let hydrated = $state(false);
 	let open = $state(false);
 	let query = $state("");
 	let active = $state(0);
@@ -94,7 +94,7 @@
 	}
 
 	onMount(() => {
-		ready = true;
+		hydrated = true;
 		const onGlobalKey = (event: KeyboardEvent) => {
 			if (isPaletteShortcut(event)) {
 				event.preventDefault();
@@ -110,7 +110,15 @@
 	});
 </script>
 
-<button type="button" class="tray-btn search" hidden={!ready} onclick={show} aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" aria-label="Search (⌘K)">
+<button
+	type="button"
+	class="tray-btn search"
+	data-hydrated={hydrated ? "true" : undefined}
+	onclick={show}
+	aria-haspopup="dialog"
+	aria-keyshortcuts="Meta+K Control+K"
+	aria-label="Search (⌘K)"
+>
 	<span aria-hidden="true">⌕</span>
 	<kbd aria-hidden="true">⌘K</kbd>
 </button>
@@ -174,6 +182,11 @@
 </dialog>
 
 <style>
+	/* The trigger stays visible in the server-rendered HTML so it doesn't
+	   flicker on page loads; only no-JS visitors get it hidden (dead button). */
+	:global(html:not(.js)) .search {
+		display: none;
+	}
 	.search kbd {
 		font-size: 0.72rem;
 	}

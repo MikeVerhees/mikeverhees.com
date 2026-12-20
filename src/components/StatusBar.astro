@@ -50,7 +50,7 @@ const windowTitle = currentPath === "/" ? "~/home" : `~${currentPath.replace(/\/
 	</div>
 
 	<div class="statusbar-section right">
-		<CommandPalette client:idle items={paletteItems} email={site.author.email} />
+		<CommandPalette client:load items={paletteItems} email={site.author.email} />
 		<span class="tray-sep" aria-hidden="true"></span>
 		<ThemeToggle client:load />
 		<span class="tray-sep" aria-hidden="true"></span>

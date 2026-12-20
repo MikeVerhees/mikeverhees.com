@@ -27,8 +27,11 @@ const canonical = new URL(currentPath, Astro.site);
 		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title={site.title} />
 		<link rel="alternate" href="/feed/feed.json" type="application/json" title={site.title} />
 		<meta name="generator" content={Astro.generator} />
-		{/* Apply a saved theme before first paint so there's no flash of the wrong theme. */}
+		{/* Apply a saved theme before first paint so there's no flash of the wrong theme.
+		    The "js" class lets CSS hide JS-only controls from no-JS visitors without
+		    hiding them from JS visitors before hydration (which would flicker). */}
 		<script is:inline>
+			document.documentElement.classList.add("js");
 			try {
 				const theme = localStorage.getItem("theme");
 				if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;

@@ -1,8 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
 
 async function openPalette(page: Page) {
-	// The palette hydrates when the browser is idle; wait for its button first.
-	await expect(page.getByRole("button", { name: /search/i })).toBeVisible();
+	// The trigger is painted from the first paint (no flicker); wait for the
+	// island to hydrate before using the keyboard shortcut.
+	const trigger = page.getByRole("button", { name: /search/i });
+	await expect(trigger).toBeVisible();
+	await expect(trigger).toHaveAttribute("data-hydrated", "true");
 	await page.keyboard.press("Control+k");
 	await expect(page.getByRole("combobox")).toBeFocused();
 }

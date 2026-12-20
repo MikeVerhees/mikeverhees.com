@@ -20,8 +20,11 @@ describe("CommandPalette", () => {
 		props: { items: [{ id: "p", title: "Hello", group: "writing", url: "/blog/hello/" }], email: "x@example.com" },
 	});
 
-	it("hides its trigger until hydrated", () => {
-		expect(body).toMatch(/<button[^>]*class="tray-btn search[^"]*"[^>]*hidden/);
+	it("renders its trigger visible, so the icon is painted on load and doesn't flicker before hydration", () => {
+		const button = body.match(/<button[^>]*>/)?.[0] ?? "";
+		expect(button).toContain('class="tray-btn search');
+		expect(button).not.toContain("hidden");
+		expect(button).not.toContain("data-hydrated");
 	});
 
 	it("renders a closed dialog with a combobox", () => {

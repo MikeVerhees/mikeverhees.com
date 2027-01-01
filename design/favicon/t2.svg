@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .m-stop { stop-color: #8839ef; }
+    .v-stop { stop-color: #ea76cb; }
+    @media (prefers-color-scheme: dark) {
+      .m-stop { stop-color: #cba6f7; }
+      .v-stop { stop-color: #f5c2e7; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="split" gradientUnits="userSpaceOnUse" x1="2.0" y1="0" x2="30.0" y2="0">
+      <stop offset="0" class="m-stop"/>
+      <stop offset="0.5" class="m-stop"/>
+      <stop offset="0.5" class="v-stop"/>
+      <stop offset="1" class="v-stop"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#split)">
+    <path d="M7.058 7.68Q5.545 8.347 4.718 9.88Q3.892 11.413 3.892 13.68Q3.892 14.693 4.031 15.067Q4.171 15.44 4.171 15.52Q2.04 15.52 2.04 13.093Q2.04 11.44 2.986 9.773Q3.932 8.107 5.415 7.053Q6.899 6 8.373 6Q9.11 6 9.886 6.373L9.428 20.427L13.809 6.373H16.677L14.586 26H11.718L12.993 14.027L9.249 26H6.521L6.919 13.973L3.593 26H2Z"/>
+    <path d="M21.277 7.787Q19.863 8.507 19.087 10.013Q18.31 11.52 18.31 13.707Q18.31 14.693 18.45 15.08Q18.589 15.467 18.589 15.52Q17.514 15.52 16.986 14.92Q16.458 14.32 16.458 12.933Q16.458 11.227 17.504 9.613Q18.549 8 20.182 7Q21.815 6 23.448 6Q23.727 6 24.245 6.053L24.424 22.453L28.606 6.133H30L24.464 26H21.596Z"/>
+  </g>
+</svg>

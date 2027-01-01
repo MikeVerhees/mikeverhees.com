@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .m { stroke: #8839ef; }
+    .v { stroke: #ea76cb; }
+    @media (prefers-color-scheme: dark) {
+      .m { stroke: #cba6f7; }
+      .v { stroke: #f5c2e7; }
+    }
+  </style>
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path class="m" d="M3 25L3 7L9.5 17L16 7"/>
+    <path class="v" d="M23 25L29 7"/>
+    <path class="m" d="M16 7L17.167 10" stroke-linecap="butt"/>
+    <path class="v" d="M17.167 10L18.333 13" stroke-linecap="butt"/>
+    <path class="m" d="M18.333 13L19.5 16" stroke-linecap="butt"/>
+    <path class="v" d="M19.5 16L20.667 19" stroke-linecap="butt"/>
+    <path class="m" d="M20.667 19L21.833 22" stroke-linecap="butt"/>
+    <path class="v" d="M21.833 22L23 25" stroke-linecap="butt"/>
+  </g>
+</svg>
